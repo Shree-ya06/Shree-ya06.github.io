@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreeya — Full-Stack Developer &amp; MCA Portfolio</title>
+  <meta name="description" content="Shreeya — 2nd-year MCA student specializing in Full Stack Web Development. Projects: Swadista, CampusPulse, RationGuard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans antialiased selection:bg-indigo-500/30">
+  <!-- Intro Curtain -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="intro-inner">
+      <div class="intro-tag">SHREEYA // PORTFOLIO</div>
+      <div class="intro-word">Shreeya<span>.</span></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Layered Ambient Background + Noise + Grid -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="mesh-blob blob-a"></div>
+    <div class="mesh-blob blob-b"></div>
+    <div class="mesh-blob blob-c"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <div class="navbar container">
+      <a href="#top" class="brand magnetic">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">Shreeya<span class="brand-sub">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#pillars" data-nav="pillars">Craft</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#education" data-nav="education">Education</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="Shreeya_Resume.pdf" download="Shreeya_Resume.pdf" class="nav-pill magnetic">Resume ↓</a>
+        <button id="themeToggle" class="icon-btn magnetic" aria-label="Toggle theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon">☀️</span>
+        </button>
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Cinematic Editorial Hero -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="status-badge gsap-hero">
+            <span class="pulse-dot"></span>
+            <span>2nd-Year MCA · Seeking Software Development Internship</span>
+          </div>
+
+          <h1 class="hero-title gsap-hero font-display">
+            Crafting <span class="editorial-italic">immersive</span><br />
+            full-stack web &amp; <span class="gradient-word">software</span><br />
+            experiences<span class="accent-dot">.</span>
+          </h1>
+
+          <p class="hero-desc gsap-hero">
+            I'm <strong>Shreeya</strong>, an MCA student at <strong>St Agnes College (Autonomous), Mangalore</strong>.
+            I engineer scalable full-stack web apps, intuitive UI/UX design systems, and data-driven software.
+          </p>
+
+          <div class="hero-actions gsap-hero">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span>Explore Selected Work</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="Shreeya_Resume.pdf" download="Shreeya_Resume.pdf" class="btn btn-ghost magnetic">
+              <span>Download Resume ↓</span>
+            </a>
+          </div>
+
+          <div class="hero-links gsap-hero">
+            <a href="https://github.com/Shree-ya06" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/shreeyapoojary" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://leetcode.com/u/Shreeya06" target="_blank" rel="noreferrer">LeetCode ↗</a>
+            <a href="mailto:shreeyapoojary3@gmail.com">Email ↗</a>
+          </div>
+        </div>
+
+        <!-- Asymmetric Layered Artistic Portrait Stage -->
+        <div class="hero-right gsap-hero">
+          <div class="stage-3d tilt-3d" id="stage3d">
+            <canvas id="threeCanvas" aria-hidden="true"></canvas>
+            <div class="portrait-aura" aria-hidden="true"></div>
+            <div class="portrait-offset-frame" aria-hidden="true"></div>
+            <div class="portrait-wrap">
+              <img src="assets/shreeya-profile.jpg" alt="Shreeya — MCA Full-Stack Developer" class="portrait-img" />
+              <div class="portrait-vignette" aria-hidden="true"></div>
+            </div>
+
+            <div class="stage-badge">
+              <span class="live-dot"></span> Shreeya · Mangalore, IN
+            </div>
+
+            <div class="floating-spec">
+              <div class="spec-row"><span>Role</span><strong>Full-Stack Developer</strong></div>
+              <div class="spec-row"><span>BCA CGPA</span><strong>9.13 / 10</strong></div>
+              <div class="spec-row"><span>DSA</span><strong>NPTEL Java Certified</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Metrics Strip -->
+      <div class="metrics-strip gsap-hero">
+        <div class="metric-box tilt-3d">
+          <span class="metric-num" data-count="9.13" data-decimals="2">0</span>
+          <span class="metric-label">BCA CGPA / 10</span>
+        </div>
+        <div class="metric-box tilt-3d">
+          <span class="metric-num" data-count="3" data-suffix="+">0</span>
+          <span class="metric-label">Full-Stack Systems</span>
+        </div>
+        <div class="metric-box tilt-3d">
+          <span class="metric-num" data-count="92.83" data-decimals="2" data-suffix="%">0</span>
+          <span class="metric-label">PUC Score</span>
+        </div>
+        <div class="metric-box tilt-3d">
+          <span class="metric-num-text">NPTEL</span>
+          <span class="metric-label">DSA in Java Certified</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Tech Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Tailwind CSS</span><span>Bootstrap</span>
+        <span>PHP</span><span>Node.js</span><span>Java</span><span>Python</span><span>MySQL</span><span>MongoDB</span><span>GSAP</span><span>Three.js</span>
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Tailwind CSS</span><span>Bootstrap</span>
+        <span>PHP</span><span>Node.js</span><span>Java</span><span>Python</span><span>MySQL</span><span>MongoDB</span><span>GSAP</span><span>Three.js</span>
+      </div>
+    </div>
+
+    <!-- Selected Projects -->
+    <section id="projects" class="section container">
+      <div class="section-header gsap-reveal">
+        <span class="eyebrow">01 / Selected Work</span>
+        <h2>Featured Projects</h2>
+        <p>Full-stack systems with automated 2.5s UI showcases and layered depth cards.</p>
+      </div>
+
+      <div class="showcase-list">
+        <!-- Project 1: Swadista -->
+        <article class="showcase-card tilt-3d gsap-reveal">
+          <div class="browser-frame">
+            <div class="browser-top">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">swadista.app / dashboard</div>
+            </div>
+            <div class="ss-carousel" data-carousel>
+              <div class="ss-track">
+                <figure class="ss-slide active" data-caption="Landing Page &amp; Live Tracking">
+                  <img src="assets/swadista-home.jpg" alt="Swadista Landing Page" loading="lazy" />
+                </figure>
+                <figure class="ss-slide" data-caption="Admin Panel &amp; Analytics">
+                  <img src="assets/swadista-admin.jpg" alt="Swadista Admin Panel Dashboard" loading="lazy" />
+                </figure>
+                <figure class="ss-slide" data-caption="Customer Bookings &amp; Tracking">
+                  <img src="assets/swadista-customer.jpg" alt="Swadista Customer Bookings Dashboard" loading="lazy" />
+                </figure>
+              </div>
+              <div class="ss-caption-bar" data-caption-bar>Landing Page &amp; Live Tracking</div>
+              <div class="ss-controls">
+                <button type="button" class="ss-btn ss-prev" aria-label="Previous screenshot">‹</button>
+                <div class="ss-dots">
+                  <button type="button" class="ss-dot active" aria-label="Slide 1"></button>
+                  <button type="button" class="ss-dot" aria-label="Slide 2"></button>
+                  <button type="button" class="ss-dot" aria-label="Slide 3"></button>
+                </div>
+                <button type="button" class="ss-btn ss-next" aria-label="Next screenshot">›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-content">
+            <div class="project-meta-row">
+              <span class="project-index">01 · Full-Stack Web App</span>
+              <span class="status-tag tag-done">Completed</span>
+            </div>
+            <h3>Swadista — Catering Service Booking &amp; Management</h3>
+            <p>
+              End-to-end catering booking platform featuring customer event scheduling, live order tracking,
+              and a full-featured admin dashboard with revenue analytics and dispatch management.
+            </p>
+            <div class="arch-flow">
+              <span>Architecture:</span> Bootstrap UI → PHP Booking &amp; Auth → MySQL Schema
+            </div>
+            <div class="tech-pills">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>PHP</span><span>MySQL</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/Shree-ya06/swadist" target="_blank" rel="noreferrer" class="link-btn magnetic">
+                View Source on GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: CampusPulse -->
+        <article class="showcase-card reverse tilt-3d gsap-reveal">
+          <div class="browser-frame">
+            <div class="browser-top">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">campuspulse.edu / portal</div>
+            </div>
+            <div class="ss-carousel" data-carousel>
+              <div class="ss-track">
+                <figure class="ss-slide active" data-caption="Login Portal">
+                  <img src="assets/Login.png" alt="CampusPulse Login" loading="lazy" />
+                </figure>
+                <figure class="ss-slide" data-caption="Student Dashboard">
+                  <img src="assets/Student%20Dashboard.png" alt="CampusPulse Student Dashboard" loading="lazy" />
+                </figure>
+                <figure class="ss-slide" data-caption="Complaint Groups &amp; Routing">
+                  <img src="assets/Complaint%20Groups.png" alt="CampusPulse Complaint Groups" loading="lazy" />
+                </figure>
+                <figure class="ss-slide" data-caption="Analytics &amp; Reports">
+                  <img src="assets/Analytics-report.png" alt="CampusPulse Analytics Report" loading="lazy" />
+                </figure>
+              </div>
+              <div class="ss-caption-bar" data-caption-bar>Login Portal</div>
+              <div class="ss-controls">
+                <button type="button" class="ss-btn ss-prev" aria-label="Previous screenshot">‹</button>
+                <div class="ss-dots">
+                  <button type="button" class="ss-dot active" aria-label="Slide 1"></button>
+                  <button type="button" class="ss-dot" aria-label="Slide 2"></button>
+                  <button type="button" class="ss-dot" aria-label="Slide 3"></button>
+                  <button type="button" class="ss-dot" aria-label="Slide 4"></button>
+                </div>
+                <button type="button" class="ss-btn ss-next" aria-label="Next screenshot">›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-content">
+            <div class="project-meta-row">
+              <span class="project-index">02 · Grievance Intelligence</span>
+              <span class="status-tag tag-done">Completed</span>
+            </div>
+            <h3>CampusPulse — Smart College Grievance &amp; Complaint System</h3>
+            <p>
+              Structured campus complaint management and intelligence platform enabling student grievance
+              submission, smart complaint grouping, priority routing, and real-time analytics reports.
+            </p>
+            <div class="arch-flow">
+              <span>Architecture:</span> Role-Based Portal → Smart Grouping → Analytics Reports
+            </div>
+            <div class="tech-pills">
+              <span>Full-Stack Web</span><span>Complaint Analytics</span><span>Role-Based Dashboard</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/Shree-ya06/CampusPulse" target="_blank" rel="noreferrer" class="link-btn magnetic">
+                View Source on GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: RationGuard -->
+        <article class="showcase-card tilt-3d gsap-reveal">
+          <div class="browser-frame">
+            <div class="browser-top">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">rationguard.sys / risk-engine</div>
+            </div>
+            <div class="mock-body-rich">
+              <div class="mock-kpis">
+                <div class="kpi"><span>Modules</span><strong>05 Active</strong></div>
+                <div class="kpi"><span>Risk Engine</span><strong>Explainable</strong></div>
+                <div class="kpi"><span>Alerts</span><strong>Automated</strong></div>
+              </div>
+              <div class="mock-bars">
+                <div class="bar-row"><span>Stock Monitoring</span><div class="bar"><i style="width:88%"></i></div></div>
+                <div class="bar-row"><span>Distribution Sync</span><div class="bar"><i style="width:76%"></i></div></div>
+                <div class="bar-row"><span>Anomaly Detection</span><div class="bar warn"><i style="width:64%"></i></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-content">
+            <div class="project-meta-row">
+              <span class="project-index">03 · Decision Support System</span>
+              <span class="status-tag tag-wip">In Progress</span>
+            </div>
+            <h3>RationGuard — Public Distribution Monitoring &amp; Risk Scoring</h3>
+            <p>
+              Developing a five-module system for ration distribution, stock monitoring, and suspicious
+              activity detection, featuring explainable risk scoring and automated anomaly alerts.
+            </p>
+            <div class="arch-flow">
+              <span>Architecture:</span> 5-Module Web UI → Python Risk Engine → MySQL &amp; Alerts
+            </div>
+            <div class="tech-pills">
+              <span>HTML / CSS / JS</span><span>Bootstrap</span><span>PHP</span><span>MySQL</span><span>Python</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Engineering Pillars -->
+    <section id="pillars" class="section container">
+      <div class="section-header gsap-reveal">
+        <span class="eyebrow">02 / Engineering &amp; Design Craft</span>
+        <h2>How I Build Software</h2>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card tilt-3d gsap-reveal">
+          <div class="pillar-num">01</div>
+          <h3>Frontend &amp; UI/UX Systems</h3>
+          <p>Responsive interfaces, component design systems, and smooth motion built with React, JavaScript, HTML5/CSS3, and Tailwind CSS.</p>
+        </div>
+        <div class="pillar-card tilt-3d gsap-reveal">
+          <div class="pillar-num">02</div>
+          <h3>Backend &amp; Databases</h3>
+          <p>Structured server-side logic, authentication, and relational schema design using PHP, Node.js, MySQL, and MongoDB.</p>
+        </div>
+        <div class="pillar-card tilt-3d gsap-reveal">
+          <div class="pillar-num">03</div>
+          <h3>CS &amp; Problem Solving</h3>
+          <p>Strong foundation in Data Structures &amp; Algorithms (Java), DBMS, and Computer Networks with active LeetCode practice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Skills -->
+    <section id="skills" class="section container">
+      <div class="section-header-row gsap-reveal">
+        <div>
+          <span class="eyebrow">03 / Technical Arsenal</span>
+          <h2>Skills &amp; Technologies</h2>
+        </div>
+        <div class="filter-pills" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+          <button type="button" class="filter-btn" data-filter="backend">Backend</button>
+          <button type="button" class="filter-btn" data-filter="data">Database &amp; Tools</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <div class="skill-tile tilt-3d gsap-reveal" data-cat="frontend">
+          <span class="tile-cat">Frontend</span>
+          <h3>HTML5, CSS3 &amp; Tailwind</h3>
+          <p>Design systems, responsive UX, custom micro-interactions.</p>
+        </div>
+        <div class="skill-tile tilt-3d gsap-reveal" data-cat="frontend">
+          <span class="tile-cat">Frontend</span>
+          <h3>JavaScript &amp; React</h3>
+          <p>Interactive UI state, modular components, GSAP motion.</p>
+        </div>
+        <div class="skill-tile tilt-3d gsap-reveal" data-cat="frontend">
+          <span class="tile-cat">Frontend</span>
+          <h3>Bootstrap</h3>
+          <p>Rapid, mobile-first dashboard and portal styling.</p>
+        </div>
+        <div class="skill-tile tilt-3d gsap-reveal" data-cat="backend">
+          <span class="tile-cat">Backend</span>
+          <h3>PHP &amp; Node.js</h3>
+          <p>Server-side logic, authentication, REST workflows.</p>
+        </div>
+        <div class="skill-tile tilt-3d gsap-reveal" data-cat="backend">
+          <span class="tile-cat">Backend</span>
+          <h3>Java &amp; Python</h3>
+          <p>OOP, Data Structures &amp; Algorithms, analytical scripting.</p>
+        </div>
+        <div class="skill-tile tilt-3d gsap-reveal" data-cat="data">
+          <span class="tile-cat">Database</span>
+          <h3>MySQL &amp; MongoDB</h3>
+          <p>Relational schema design, queries, and NoSQL basics.</p>
+        </div>
+        <div class="skill-tile tilt-3d gsap-reveal" data-cat="data">
+          <span class="tile-cat">Tools</span>
+          <h3>Git, GitHub &amp; VS Code</h3>
+          <p>Version control, repository management, production workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Credentials -->
+    <section id="education" class="section container">
+      <div class="section-header gsap-reveal">
+        <span class="eyebrow">04 / Credentials</span>
+        <h2>Education, Certification &amp; Research</h2>
+      </div>
+
+      <div class="edu-layout">
+        <div class="timeline-wrap" id="timelineWrap">
+          <div class="timeline-track"><div class="timeline-fill" id="timelineFill"></div></div>
+
+          <div class="tl-item gsap-reveal">
+            <span class="tl-node"></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-year">Pursuing · 2nd Year</span>
+                <span class="tl-score">MCA</span>
+              </div>
+              <h3>Master of Computer Applications</h3>
+              <p class="tl-org">St Agnes College (Autonomous), Mangalore</p>
+              <p class="tl-sub">Specialization: Full Stack Web Development and Computer Networks</p>
+            </div>
+          </div>
+
+          <div class="tl-item gsap-reveal">
+            <span class="tl-node"></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-year">2025</span>
+                <span class="tl-score">CGPA: 9.13</span>
+              </div>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p class="tl-org">Canara College, Mangalore</p>
+            </div>
+          </div>
+
+          <div class="tl-item gsap-reveal">
+            <span class="tl-node"></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-year">2022</span>
+                <span class="tl-score">92.83%</span>
+              </div>
+              <h3>Pre-University Course (PUC)</h3>
+              <p class="tl-org">SVS Pre-University College, Bantwal</p>
+            </div>
+          </div>
+
+          <div class="tl-item gsap-reveal">
+            <span class="tl-node"></span>
+            <div class="tl-card">
+              <div class="tl-top">
+                <span class="tl-year">2020</span>
+                <span class="tl-score">81.76%</span>
+              </div>
+              <h3>SSLC</h3>
+              <p class="tl-org">Christha Jyoti High School, Agrar</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-stack">
+          <div class="bento-card tilt-3d gsap-reveal">
+            <span class="bento-label">Certification</span>
+            <h3>NPTEL — Data Structures &amp; Algorithms using Java</h3>
+            <p class="muted-text" style="margin-bottom: 12px;">Verified course completion &amp; certificate received.</p>
+            <a href="assets/nptel-dsa.pdf" target="_blank" rel="noreferrer" class="link-btn magnetic">
+              View Certificate ↗
+            </a>
+          </div>
+
+          <div class="bento-card tilt-3d gsap-reveal">
+            <span class="bento-label">Research Study</span>
+            <h3>Comparative Study of Government and Private Bus Services in Mangalore</h3>
+            <p class="muted-text" style="margin-bottom: 12px;">College research paper analyzing service quality, operations, and commuter experience.</p>
+            <a href="assets/Comparative%20Study%20of%20Government%20and%20Private%20Bus%20Services%20in%20Mangalore.pdf" target="_blank" rel="noreferrer" class="link-btn magnetic">
+              Read Research Paper ↗
+            </a>
+          </div>
+
+          <div class="bento-card tilt-3d gsap-reveal">
+            <span class="bento-label">Coding Profile</span>
+            <h3>LeetCode — @Shreeya06</h3>
+            <p class="muted-text" style="margin-bottom: 12px;">Practicing Data Structures &amp; Algorithms problem solving.</p>
+            <a href="https://leetcode.com/u/Shreeya06" target="_blank" rel="noreferrer" class="link-btn magnetic">
+              View LeetCode Profile ↗
+            </a>
+          </div>
+
+          <div class="bento-card tilt-3d gsap-reveal">
+            <span class="bento-label">Strengths &amp; Activities</span>
+            <h3>How I Work</h3>
+            <ul class="trait-list">
+              <li>Willingness to learn &amp; adapt fast</li>
+              <li>Responsible, dedicated &amp; team-oriented</li>
+              <li>Problem-solving attitude</li>
+              <li>Magic Bus — Connect with Work workshop (St. Agnes College)</li>
+              <li>Languages: English, Kannada, Hindi</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section container">
+      <div class="contact-banner gsap-reveal">
+        <span class="eyebrow">05 / Let's Work Together</span>
+        <h2>Looking for a dedicated MCA Software Intern?</h2>
+        <p>
+          I'm ready to contribute to real-world engineering teams, learn fast, and build reliable software.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:shreeyapoojary3@gmail.com" class="btn btn-primary magnetic">Email Shreeya</a>
+          <a href="Shreeya_Resume.pdf" download="Shreeya_Resume.pdf" class="btn btn-ghost magnetic">Download Resume ↓</a>
+          <button id="copyEmailBtn" class="btn btn-ghost magnetic" type="button">Copy Email</button>
+          <a href="https://www.linkedin.com/in/shreeyapoojary" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">LinkedIn ↗</a>
+          <a href="https://github.com/Shree-ya06" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">GitHub ↗</a>
+          <a href="https://leetcode.com/u/Shreeya06" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">LeetCode ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© <span id="year"></span> Shreeya · Mangalore</span>
+    <span>Built with GSAP, Three.js 3D &amp; Tailwind CSS</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">shreeyapoojary3@gmail.com copied!</div>
+
+  <!-- Floating Auto-Tour + Back-to-Top -->
+  <button type="button" class="tour-btn" id="tourBtn" title="Auto-scroll smoothly through the portfolio">
+    ▶ Auto-Tour
+  </button>
+  <button type="button" class="top-btn" id="topBtn" aria-label="Back to top" title="Back to top">
+    ↑
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
